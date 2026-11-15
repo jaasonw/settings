@@ -22,27 +22,27 @@
     "maxThinking": "high",
     "agentOverrides": {
       "scout": {
-        "model": "openai-codex/gpt-6.1-terra",
+        "model": "openrouter/~deepseek/deepseek-flash-latest",
         "thinking": "low"
       },
       "worker": {
-        "model": "openai-codex/gpt-6.1-terra",
+        "model": "openrouter/~deepseek/deepseek-flash-latest",
         "thinking": "medium"
       },
       "reviewer": {
-        "model": "openai-codex/gpt-6.1-sol",
+        "model": "openrouter/z-ai/glm-5.3",
         "thinking": "high"
       },
       "oracle": {
-        "model": "openai-codex/gpt-6-astra",
+        "model": "openrouter/moonshotai/kimi-k3.1-pro",
         "thinking": "high"
       },
       "researcher": {
-        "model": "openai-codex/gpt-6.1-terra",
+        "model": "openrouter/~deepseek/deepseek-flash-latest",
         "thinking": "medium"
       },
       "delegate": {
-        "model": "openai-codex/gpt-6.1-terra",
+        "model": "openrouter/~deepseek/deepseek-flash-latest",
         "thinking": "medium"
       }
     }
