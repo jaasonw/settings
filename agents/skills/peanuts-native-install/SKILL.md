@@ -9,7 +9,7 @@ Extract, build, and push Switch games to an ADB-connected device running Peanuts
 
 Scripts prefer **host build** (much faster on a PC/Mac via `igawa6/peanuts-native`) and fall back to **on-device build** (`adb push` + `dev.peanuts.ctl.Command` `scan`/`build`) if the host builder or `prod.keys` is missing or fails.
 
-Before proceeding, check required tools and inputs (`adb`, `unar`/`7z`, `prod.keys`, host builder repo/`dotnet`). If anything is missing or outdated (for example, `prod.keys` missing a required `key_area_key_application_XX`), inform the user and recommend or ask to install/update it before falling back or continuing.
+Before proceeding, check required tools and inputs (`adb`, `unar`/`7z`, `prod.keys`, host builder repo/`dotnet`). Also confirm both the on-device Peanuts Native app (`dev.nxnative.android.peanuts`) and the host builder repo (`igawa6/peanuts-native`) are up to date before building (for example, `git fetch`/check updates for the repo and check the installed app version against the latest release). If anything is missing or outdated (for example, `prod.keys` missing a required `key_area_key_application_XX`), inform the user and recommend or ask to install/update it before falling back or continuing.
 
 ## Usage
 - macOS / Linux / Git Bash:
