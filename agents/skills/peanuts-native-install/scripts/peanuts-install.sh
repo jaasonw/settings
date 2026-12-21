@@ -138,13 +138,32 @@ find_peanuts_repo() {
   return 1
 }
 
+pull_device_keys() {
+  local dest="$1"
+  local remote
+  for remote in \
+    /storage/emulated/0/PeanutsSetup/prod.keys \
+    /storage/emulated/0/Android/data/dev.eden.eden_emulator/files/keys/prod.keys \
+    /sdcard/PeanutsSetup/prod.keys \
+    /sdcard/switch/prod.keys; do
+    if adb_cmd shell "[ -f '$remote' ]" >/dev/null 2>&1; then
+      echo "Pulling prod.keys from device ($remote) -> $dest"
+      mkdir -p "$(dirname "$dest")"
+      if adb_cmd pull "$remote" "$dest" >/dev/null 2>&1; then
+        chmod 600 "$dest" 2>/dev/null || true
+        return 0
+      fi
+    fi
+  done
+  return 1
+}
+
 try_host_build() {
   local repo keys launcher
   repo="$(find_peanuts_repo)" || { echo "Host builder repo not found."; return 1; }
   keys="${NX_KEYS:-$HOME/.switch/prod.keys}"
   if [ ! -f "$keys" ]; then
-    echo "prod.keys not found at $keys."
-    return 1
+    pull_device_keys "$keys" || { echo "prod.keys not found at $keys or on device."; return 1; }
   fi
 
   case "$(uname -s)" in
@@ -178,6 +197,9 @@ try_host_build() {
 
 if [ "$HOST_BUILD" = "1" ]; then
   if try_host_build; then
+    if [ "$DRY_RUN" != "1" ]; then
+      adb_cmd shell am start -n "$PKG/dev.peanuts.ctl.Command" -e cmd scan -e id "scan-$(date +%s)" >/dev/null 2>&1 || true
+    fi
     echo "Host build completed."
     exit 0
   fi

@@ -103,7 +103,25 @@ try {
     $Repo = $RepoCandidates | Where-Object { Test-Path (Join-Path $_ 'peanuts\scripts\peanuts-build.bat') } | Select-Object -First 1
     $Keys = if ($env:NX_KEYS) { $env:NX_KEYS } else { "$env:USERPROFILE\.switch\prod.keys" }
 
+    if ($Repo -and -not (Test-Path $Keys)) {
+      foreach ($remote in @(
+        '/storage/emulated/0/PeanutsSetup/prod.keys',
+        '/storage/emulated/0/Android/data/dev.eden.eden_emulator/files/keys/prod.keys',
+        '/sdcard/PeanutsSetup/prod.keys',
+        '/sdcard/switch/prod.keys'
+      )) {
+        Invoke-Adb @('shell', "[ -f '$remote' ]") 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+          Write-Host "Pulling prod.keys from device ($remote) -> $Keys"
+          New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Keys) | Out-Null
+          Invoke-Adb @('pull', $remote, $Keys) | Out-Null
+          if ($LASTEXITCODE -eq 0 -and (Test-Path $Keys)) { break }
+        }
+      }
+    }
+
     if ($Repo -and (Test-Path $Keys)) {
+      $env:PATH = "$(Split-Path -Parent $Adb);$env:PATH"
       if ($env:DEVICE) { $env:ANDROID_SERIAL = $env:DEVICE }
       $bat = Join-Path $Repo 'peanuts\scripts\peanuts-build.bat'
       $buildArgs = @($RomFiles) + @('--keys', $Keys, '--dest', $RemoteDir)
@@ -112,6 +130,12 @@ try {
       & $bat @buildArgs
       if ($LASTEXITCODE -eq 0) {
         $DidHost = $true
+        if ($DryRun -ne '1') {
+          try {
+            $ScanId = "scan-$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())"
+            Invoke-Adb @('shell', 'am', 'start', '-n', "$Pkg/dev.peanuts.ctl.Command", '-e', 'cmd', 'scan', '-e', 'id', $ScanId) | Out-Null
+          } catch { }
+        }
         Write-Host 'Host build completed.'
       }
     }
