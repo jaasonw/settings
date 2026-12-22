@@ -1,0 +1,11 @@
+{
+  "load-skills": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node hooks/load-skills.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}

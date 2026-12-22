@@ -37,8 +37,8 @@ pi install npm:pi-image-paste
 pi install npm:@andre-barbosa/pi-codex-usage@0.1.2
 
 # REA MCP registrations and matching workflow instructions.
-npx --yes rea-agents@6.4.0 setup --yes \
-  --client pi --client claude_code --client codex
+npx --yes rea-agents@7.2.0 setup --yes \
+  --client pi --client claude_code --client codex --client antigravity
 
 # Claude Code plugin skills.
 claude plugin marketplace add anthropics/claude-plugins-official

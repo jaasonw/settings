@@ -98,6 +98,7 @@ link_rules() {
     claude) ln -sfn ../.pi/agent/AGENTS.md "$2/CLAUDE.md" ;;
     codex) ln -sfn ../.pi/agent/AGENTS.md "$2/AGENTS.md" ;;
     opencode) ln -sfn ../../.pi/agent/AGENTS.md "$2/AGENTS.md" ;;
+    antigravity) ln -sfn ../../.pi/agent/AGENTS.md "$2/AGENTS.md" ;;
   esac
 }
 
@@ -156,6 +157,7 @@ preview_module() {
       claude) rule=CLAUDE.md link=../.pi/agent/AGENTS.md ;;
       codex) rule=AGENTS.md link=../.pi/agent/AGENTS.md ;;
       opencode) rule=AGENTS.md link=../../.pi/agent/AGENTS.md ;;
+      antigravity) rule=AGENTS.md link=../../.pi/agent/AGENTS.md ;;
     esac
     if [[ -n "$rule" ]]; then
       printf '\nFINAL SYMLINK %s/%s -> %s\n' "$home" "$rule" "$link"
